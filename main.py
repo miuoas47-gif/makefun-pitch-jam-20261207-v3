@@ -47,6 +47,13 @@ def validate(pitch: str) -> None:
     for line, label in zip(lines, labels):
         if not line.startswith(label):
             raise ValueError(f"line must start with {label!r}: {line!r}")
+        if line != line.strip() or not line[len(label):].strip():
+            raise ValueError(f"line must be non-empty with no stray spaces: {line!r}")
+    # The Hook must be exactly one sentence: a single sentence-ending mark.
+    hook = lines[1][len("Hook:"):].strip()
+    terminators = sum(hook.count(mark) for mark in (".", "!", "?"))
+    if terminators != 1 or not hook.endswith("."):
+        raise ValueError(f"Hook must be one sentence ending in a period: {hook!r}")
     words = len(pitch.split())
     if words > MAX_WORDS:
         raise ValueError(f"pitch is {words} words, over the {MAX_WORDS} limit")
