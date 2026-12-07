@@ -1,0 +1,4 @@
+Name: Ghostbroker
+Hook: Sell haunted houses to the ghosts who haunt them — the pickier the ghost, the bigger the commission.
+Core loop: Tour a procedurally built house, spot its three scares, and match them to the ghost waiting outside before the living tenants wake up.
+Why replay: Every run deals a new street of houses, a new roster of ghosts with clashing tastes, and a new curse that rewrites the rules — one night the walls move, the next the house is upside down.
